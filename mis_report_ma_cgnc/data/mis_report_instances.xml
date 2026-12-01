@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rapports prêts à l'emploi : exercice N et N-1, relatifs à la date de base
+     (aujourd'hui par défaut). noupdate : les utilisateurs peuvent les adapter. -->
+<odoo noupdate="1">
+    <!-- ================= Bilan ================= -->
+    <record id="mis_instance_bilan" model="mis.report.instance">
+        <field name="name">Bilan (CGNC)</field>
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="target_move">posted</field>
+    </record>
+    <record id="mis_instance_bilan_period_n" model="mis.report.instance.period">
+        <field name="report_instance_id" ref="mis_instance_bilan"/>
+        <field name="name">Exercice N</field>
+        <field name="sequence">10</field>
+        <field name="mode">relative</field>
+        <field name="type">y</field>
+        <field name="offset">0</field>
+        <field name="duration">1</field>
+    </record>
+    <record id="mis_instance_bilan_period_n1" model="mis.report.instance.period">
+        <field name="report_instance_id" ref="mis_instance_bilan"/>
+        <field name="name">Exercice N-1</field>
+        <field name="sequence">20</field>
+        <field name="mode">relative</field>
+        <field name="type">y</field>
+        <field name="offset">-1</field>
+        <field name="duration">1</field>
+    </record>
+
+    <!-- ================= CPC ================= -->
+    <record id="mis_instance_cpc" model="mis.report.instance">
+        <field name="name">CPC (CGNC)</field>
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="target_move">posted</field>
+    </record>
+    <record id="mis_instance_cpc_period_n" model="mis.report.instance.period">
+        <field name="report_instance_id" ref="mis_instance_cpc"/>
+        <field name="name">Exercice N</field>
+        <field name="sequence">10</field>
+        <field name="mode">relative</field>
+        <field name="type">y</field>
+        <field name="offset">0</field>
+        <field name="duration">1</field>
+    </record>
+    <record id="mis_instance_cpc_period_n1" model="mis.report.instance.period">
+        <field name="report_instance_id" ref="mis_instance_cpc"/>
+        <field name="name">Exercice N-1</field>
+        <field name="sequence">20</field>
+        <field name="mode">relative</field>
+        <field name="type">y</field>
+        <field name="offset">-1</field>
+        <field name="duration">1</field>
+    </record>
+</odoo>

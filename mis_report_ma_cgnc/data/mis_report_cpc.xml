@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CPC CGNC : balp = mouvements de la période. Produits en solde créditeur, charges en solde débiteur. -->
+    <record id="mis_report_cpc" model="mis.report">
+        <field name="name">CPC (CGNC)</field>
+        <field name="description">Compte de produits et charges au format CGNC - mouvements de la période</field>
+        <field name="style_id" ref="style_base"/>
+    </record>
+
+    <record id="cpc_kpi_pe_ventes_march" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">10</field>
+        <field name="name">pe_ventes_march</field>
+        <field name="description">Ventes de marchandises (en l'état)</field>
+        <field name="expression">-balp[711%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pe_ventes_biens" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">20</field>
+        <field name="name">pe_ventes_biens</field>
+        <field name="description">Ventes de biens et services produits</field>
+        <field name="expression">-balp[712%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_chiffre_affaires" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">30</field>
+        <field name="name">chiffre_affaires</field>
+        <field name="description">Chiffre d'affaires</field>
+        <field name="expression">pe_ventes_march + pe_ventes_biens</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="cpc_kpi_pe_var_stocks" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">40</field>
+        <field name="name">pe_var_stocks</field>
+        <field name="description">Variation de stocks de produits</field>
+        <field name="expression">-balp[713%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pe_immo_produites" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">50</field>
+        <field name="name">pe_immo_produites</field>
+        <field name="description">Immobilisations produites par l'entreprise pour elle-même</field>
+        <field name="expression">-balp[714%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pe_subv" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">60</field>
+        <field name="name">pe_subv</field>
+        <field name="description">Subventions d'exploitation</field>
+        <field name="expression">-balp[716%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pe_autres" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">70</field>
+        <field name="name">pe_autres</field>
+        <field name="description">Autres produits d'exploitation</field>
+        <field name="expression">-balp[718%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pe_reprises" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">80</field>
+        <field name="name">pe_reprises</field>
+        <field name="description">Reprises d'exploitation : transferts de charges</field>
+        <field name="expression">-balp[719%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_total_1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">90</field>
+        <field name="name">total_1</field>
+        <field name="description">I - PRODUITS D'EXPLOITATION</field>
+        <field name="expression">chiffre_affaires + pe_var_stocks + pe_immo_produites + pe_subv + pe_autres + pe_reprises</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="cpc_kpi_ce_achats_revendus" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">100</field>
+        <field name="name">ce_achats_revendus</field>
+        <field name="description">Achats revendus de marchandises</field>
+        <field name="expression">balp[611%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_ce_achats_consommes" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">110</field>
+        <field name="name">ce_achats_consommes</field>
+        <field name="description">Achats consommés de matières et fournitures</field>
+        <field name="expression">balp[612%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_ce_autres_externes" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">120</field>
+        <field name="name">ce_autres_externes</field>
+        <field name="description">Autres charges externes</field>
+        <field name="expression">balp[613%,614%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_ce_impots" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">130</field>
+        <field name="name">ce_impots</field>
+        <field name="description">Impôts et taxes</field>
+        <field name="expression">balp[616%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_ce_personnel" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">140</field>
+        <field name="name">ce_personnel</field>
+        <field name="description">Charges de personnel</field>
+        <field name="expression">balp[617%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_ce_autres" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">150</field>
+        <field name="name">ce_autres</field>
+        <field name="description">Autres charges d'exploitation</field>
+        <field name="expression">balp[618%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_ce_dotations" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">160</field>
+        <field name="name">ce_dotations</field>
+        <field name="description">Dotations d'exploitation</field>
+        <field name="expression">balp[619%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_total_2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">170</field>
+        <field name="name">total_2</field>
+        <field name="description">II - CHARGES D'EXPLOITATION</field>
+        <field name="expression">ce_achats_revendus + ce_achats_consommes + ce_autres_externes + ce_impots + ce_personnel + ce_autres + ce_dotations</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="cpc_kpi_res_exploitation" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">180</field>
+        <field name="name">res_exploitation</field>
+        <field name="description">III - RÉSULTAT D'EXPLOITATION (I - II)</field>
+        <field name="expression">total_1 - total_2</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_grand_total"/>
+    </record>
+
+    <record id="cpc_kpi_pf_titres" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">190</field>
+        <field name="name">pf_titres</field>
+        <field name="description">Produits des titres de participation et autres titres immobilisés</field>
+        <field name="expression">-balp[732%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pf_change" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">200</field>
+        <field name="name">pf_change</field>
+        <field name="description">Gains de change</field>
+        <field name="expression">-balp[733%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pf_interets" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">210</field>
+        <field name="name">pf_interets</field>
+        <field name="description">Intérêts et autres produits financiers</field>
+        <field name="expression">-balp[738%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pf_reprises" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">220</field>
+        <field name="name">pf_reprises</field>
+        <field name="description">Reprises financières : transferts de charges</field>
+        <field name="expression">-balp[739%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_total_4" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">230</field>
+        <field name="name">total_4</field>
+        <field name="description">IV - PRODUITS FINANCIERS</field>
+        <field name="expression">pf_titres + pf_change + pf_interets + pf_reprises</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="cpc_kpi_cf_interets" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">240</field>
+        <field name="name">cf_interets</field>
+        <field name="description">Charges d'intérêts</field>
+        <field name="expression">balp[631%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_cf_change" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">250</field>
+        <field name="name">cf_change</field>
+        <field name="description">Pertes de change</field>
+        <field name="expression">balp[633%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_cf_autres" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">260</field>
+        <field name="name">cf_autres</field>
+        <field name="description">Autres charges financières</field>
+        <field name="expression">balp[638%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_cf_dotations" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">270</field>
+        <field name="name">cf_dotations</field>
+        <field name="description">Dotations financières</field>
+        <field name="expression">balp[639%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_total_5" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">280</field>
+        <field name="name">total_5</field>
+        <field name="description">V - CHARGES FINANCIÈRES</field>
+        <field name="expression">cf_interets + cf_change + cf_autres + cf_dotations</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="cpc_kpi_res_financier" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">290</field>
+        <field name="name">res_financier</field>
+        <field name="description">VI - RÉSULTAT FINANCIER (IV - V)</field>
+        <field name="expression">total_4 - total_5</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_grand_total"/>
+    </record>
+
+    <record id="cpc_kpi_res_courant" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">300</field>
+        <field name="name">res_courant</field>
+        <field name="description">VII - RÉSULTAT COURANT (III + VI)</field>
+        <field name="expression">res_exploitation + res_financier</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_grand_total"/>
+    </record>
+
+    <record id="cpc_kpi_pnc_cessions" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">310</field>
+        <field name="name">pnc_cessions</field>
+        <field name="description">Produits des cessions d'immobilisations</field>
+        <field name="expression">-balp[751%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pnc_subv_equilibre" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">320</field>
+        <field name="name">pnc_subv_equilibre</field>
+        <field name="description">Subventions d'équilibre</field>
+        <field name="expression">-balp[756%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pnc_subv_invest" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">330</field>
+        <field name="name">pnc_subv_invest</field>
+        <field name="description">Reprises sur subventions d'investissement</field>
+        <field name="expression">-balp[757%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pnc_autres" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">340</field>
+        <field name="name">pnc_autres</field>
+        <field name="description">Autres produits non courants</field>
+        <field name="expression">-balp[758%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_pnc_reprises" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">350</field>
+        <field name="name">pnc_reprises</field>
+        <field name="description">Reprises non courantes : transferts de charges</field>
+        <field name="expression">-balp[759%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_total_8" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">360</field>
+        <field name="name">total_8</field>
+        <field name="description">VIII - PRODUITS NON COURANTS</field>
+        <field name="expression">pnc_cessions + pnc_subv_equilibre + pnc_subv_invest + pnc_autres + pnc_reprises</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="cpc_kpi_cnc_vnc" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">370</field>
+        <field name="name">cnc_vnc</field>
+        <field name="description">Valeurs nettes d'amortissements des immobilisations cédées</field>
+        <field name="expression">balp[651%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_cnc_subv" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">380</field>
+        <field name="name">cnc_subv</field>
+        <field name="description">Subventions accordées</field>
+        <field name="expression">balp[656%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_cnc_autres" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">390</field>
+        <field name="name">cnc_autres</field>
+        <field name="description">Autres charges non courantes</field>
+        <field name="expression">balp[658%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_cnc_dotations" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">400</field>
+        <field name="name">cnc_dotations</field>
+        <field name="description">Dotations non courantes aux amortissements et aux provisions</field>
+        <field name="expression">balp[659%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_total_9" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">410</field>
+        <field name="name">total_9</field>
+        <field name="description">IX - CHARGES NON COURANTES</field>
+        <field name="expression">cnc_vnc + cnc_subv + cnc_autres + cnc_dotations</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="cpc_kpi_res_non_courant" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">420</field>
+        <field name="name">res_non_courant</field>
+        <field name="description">X - RÉSULTAT NON COURANT (VIII - IX)</field>
+        <field name="expression">total_8 - total_9</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_grand_total"/>
+    </record>
+
+    <record id="cpc_kpi_res_avant_impots" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">430</field>
+        <field name="name">res_avant_impots</field>
+        <field name="description">XI - RÉSULTAT AVANT IMPÔTS (VII + X)</field>
+        <field name="expression">res_courant + res_non_courant</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_grand_total"/>
+    </record>
+
+    <record id="cpc_kpi_impots" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">440</field>
+        <field name="name">impots</field>
+        <field name="description">XII - IMPÔTS SUR LES RÉSULTATS</field>
+        <field name="expression">balp[67%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="cpc_kpi_res_net" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">450</field>
+        <field name="name">res_net</field>
+        <field name="description">XIII - RÉSULTAT NET (XI - XII)</field>
+        <field name="expression">res_avant_impots - impots</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_grand_total"/>
+    </record>
+
+    <record id="cpc_kpi_check" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="sequence">460</field>
+        <field name="name">check</field>
+        <field name="description">Contrôle : comptes 6/7 non classés (doit être nul)</field>
+        <field name="expression">-balp[6%,7%] - res_net</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">sum</field>
+        <field name="style_id" ref="style_check"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bilan CGNC : bale = solde à la date de fin ; balu = résultats des exercices antérieurs non encore affectés. Actif en solde débiteur, passif en solde créditeur. -->
+    <record id="mis_report_bilan" model="mis.report">
+        <field name="name">Bilan (CGNC)</field>
+        <field name="description">Bilan au format CGNC - montants nets, soldes de fin de période</field>
+        <field name="style_id" ref="style_base"/>
+    </record>
+
+    <record id="bilan_kpi_a_non_valeurs" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">10</field>
+        <field name="name">a_non_valeurs</field>
+        <field name="description">Immobilisations en non-valeurs (A)</field>
+        <field name="expression">bale[21%,281%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_incorp" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">20</field>
+        <field name="name">a_incorp</field>
+        <field name="description">Immobilisations incorporelles (B)</field>
+        <field name="expression">bale[22%,282%,292%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_corp" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">30</field>
+        <field name="name">a_corp</field>
+        <field name="description">Immobilisations corporelles (C)</field>
+        <field name="expression">bale[23%,283%,293%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_fin" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">40</field>
+        <field name="name">a_fin</field>
+        <field name="description">Immobilisations financières (D)</field>
+        <field name="expression">bale[24%,25%,294%,295%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_ecart_immo" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">50</field>
+        <field name="name">a_ecart_immo</field>
+        <field name="description">Écarts de conversion - Actif (E)</field>
+        <field name="expression">bale[27%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_total_1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">60</field>
+        <field name="name">a_total_1</field>
+        <field name="description">TOTAL I - Actif immobilisé</field>
+        <field name="expression">a_non_valeurs + a_incorp + a_corp + a_fin + a_ecart_immo</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="bilan_kpi_a_stocks" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">70</field>
+        <field name="name">a_stocks</field>
+        <field name="description">Stocks (F)</field>
+        <field name="expression">bale[31%,391%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_creances" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">80</field>
+        <field name="name">a_creances</field>
+        <field name="description">Créances de l'actif circulant (G)</field>
+        <field name="expression">bale[34%,394%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_tvp" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">90</field>
+        <field name="name">a_tvp</field>
+        <field name="description">Titres et valeurs de placement (H)</field>
+        <field name="expression">bale[35%,395%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_ecart_circ" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">100</field>
+        <field name="name">a_ecart_circ</field>
+        <field name="description">Écarts de conversion - Actif (I)</field>
+        <field name="expression">bale[37%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_total_2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">110</field>
+        <field name="name">a_total_2</field>
+        <field name="description">TOTAL II - Actif circulant</field>
+        <field name="expression">a_stocks + a_creances + a_tvp + a_ecart_circ</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="bilan_kpi_a_treso" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">120</field>
+        <field name="name">a_treso</field>
+        <field name="description">Trésorerie - Actif</field>
+        <field name="expression">bale[51%,59%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_a_total_3" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">130</field>
+        <field name="name">a_total_3</field>
+        <field name="description">TOTAL III - Trésorerie actif</field>
+        <field name="expression">a_treso</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="bilan_kpi_a_total" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">140</field>
+        <field name="name">a_total</field>
+        <field name="description">TOTAL GÉNÉRAL ACTIF (I + II + III)</field>
+        <field name="expression">a_total_1 + a_total_2 + a_total_3</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_grand_total"/>
+    </record>
+
+    <record id="bilan_kpi_p_capital" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">150</field>
+        <field name="name">p_capital</field>
+        <field name="description">Capital social ou personnel</field>
+        <field name="expression">-bale[111%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_primes" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">160</field>
+        <field name="name">p_primes</field>
+        <field name="description">Primes d'émission, de fusion et d'apport</field>
+        <field name="expression">-bale[112%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_ecarts_reeval" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">170</field>
+        <field name="name">p_ecarts_reeval</field>
+        <field name="description">Écarts de réévaluation</field>
+        <field name="expression">-bale[113%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_reserve_legale" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">180</field>
+        <field name="name">p_reserve_legale</field>
+        <field name="description">Réserve légale</field>
+        <field name="expression">-bale[114%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_autres_reserves" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">190</field>
+        <field name="name">p_autres_reserves</field>
+        <field name="description">Autres réserves</field>
+        <field name="expression">-bale[115%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_report" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">200</field>
+        <field name="name">p_report</field>
+        <field name="description">Report à nouveau</field>
+        <field name="expression">-bale[116%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_instance" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">210</field>
+        <field name="name">p_instance</field>
+        <field name="description">Résultats nets en instance d'affectation</field>
+        <field name="expression">-bale[118%,999999] - balu[]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_resultat" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">220</field>
+        <field name="name">p_resultat</field>
+        <field name="description">Résultat net de l'exercice</field>
+        <field name="expression">-bale[119%] - bale[6%,7%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_cp" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">230</field>
+        <field name="name">p_cp</field>
+        <field name="description">Capitaux propres (A)</field>
+        <field name="expression">p_capital + p_primes + p_ecarts_reeval + p_reserve_legale + p_autres_reserves + p_report + p_instance + p_resultat</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="bilan_kpi_p_cp_assim" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">240</field>
+        <field name="name">p_cp_assim</field>
+        <field name="description">Capitaux propres assimilés (B)</field>
+        <field name="expression">-bale[13%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_dettes_fin" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">250</field>
+        <field name="name">p_dettes_fin</field>
+        <field name="description">Dettes de financement (C)</field>
+        <field name="expression">-bale[14%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_prov_durables" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">260</field>
+        <field name="name">p_prov_durables</field>
+        <field name="description">Provisions durables pour risques et charges (D)</field>
+        <field name="expression">-bale[15%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_ecart_immo" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">270</field>
+        <field name="name">p_ecart_immo</field>
+        <field name="description">Écarts de conversion - Passif (E)</field>
+        <field name="expression">-bale[17%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_total_1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">280</field>
+        <field name="name">p_total_1</field>
+        <field name="description">TOTAL I - Financement permanent</field>
+        <field name="expression">p_cp + p_cp_assim + p_dettes_fin + p_prov_durables + p_ecart_immo</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="bilan_kpi_p_dettes_circ" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">290</field>
+        <field name="name">p_dettes_circ</field>
+        <field name="description">Dettes du passif circulant (F)</field>
+        <field name="expression">-bale[44%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_autres_prov" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">300</field>
+        <field name="name">p_autres_prov</field>
+        <field name="description">Autres provisions pour risques et charges (G)</field>
+        <field name="expression">-bale[45%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_ecart_circ" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">310</field>
+        <field name="name">p_ecart_circ</field>
+        <field name="description">Écarts de conversion - Passif (H)</field>
+        <field name="expression">-bale[47%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_total_2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">320</field>
+        <field name="name">p_total_2</field>
+        <field name="description">TOTAL II - Passif circulant</field>
+        <field name="expression">p_dettes_circ + p_autres_prov + p_ecart_circ</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="bilan_kpi_p_treso" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">330</field>
+        <field name="name">p_treso</field>
+        <field name="description">Trésorerie - Passif</field>
+        <field name="expression">-bale[55%]</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_detail"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+
+    <record id="bilan_kpi_p_total_3" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">340</field>
+        <field name="name">p_total_3</field>
+        <field name="description">TOTAL III - Trésorerie passif</field>
+        <field name="expression">p_treso</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+
+    <record id="bilan_kpi_p_total" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">350</field>
+        <field name="name">p_total</field>
+        <field name="description">TOTAL GÉNÉRAL PASSIF (I + II + III)</field>
+        <field name="expression">p_total_1 + p_total_2 + p_total_3</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_grand_total"/>
+    </record>
+
+    <record id="bilan_kpi_check" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan"/>
+        <field name="sequence">360</field>
+        <field name="name">check</field>
+        <field name="description">Contrôle : écart Actif - Passif (doit être nul)</field>
+        <field name="expression">a_total - p_total</field>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="accumulation_method">none</field>
+        <field name="style_id" ref="style_check"/>
+    </record>
+
+</odoo>
